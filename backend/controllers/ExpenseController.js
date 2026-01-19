@@ -14,6 +14,7 @@ const createExpense = async (req, res) => {
       date,
       description,
       userId,
+      
     });
     res.status(201).json(expense);
   } catch (error) {
@@ -32,8 +33,7 @@ const getExpenses = async (req, res) => {
 //update expense
 
 const updateExpense = async (req, res) => {
-  const { id } = req.params;
-  const updates = req.body;
+ const updates = req.body;
 
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res.status(404).json({ error: "not such expense" });

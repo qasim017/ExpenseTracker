@@ -3,6 +3,7 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const userRouter = require("./routes/user");
 const expenseRouter = require("./routes/expense");
+const totExpenseRouter = require("./routes/TotExpense");
 const app = express();
 // Middleware
 app.use(express.json()); // parse JSON request bodies
@@ -14,7 +15,7 @@ app.use((req, res, next) => {
 // Routes
 app.use("/api/users",userRouter);
 app.use("/api/expenses", expenseRouter);
-
+app.use("/api/totexpense", totExpenseRouter);
 // Connect to MongoDB and start the server
 mongoose
   .connect(process.env.MONGO_URI)
