@@ -6,7 +6,6 @@ const mongoose = require("mongoose");
 const createExpense = async (req, res) => {
   const { title, amount, date, description } = req.body;
   const userId = req.user._id;
-
   try {
     const expense = await Expense.create({
       title,
@@ -14,8 +13,8 @@ const createExpense = async (req, res) => {
       date,
       description,
       userId,
-      
     });
+
     res.status(201).json(expense);
   } catch (error) {
     res.status(400).json({ error: error.message });
@@ -64,4 +63,5 @@ const deleteExpense = async (req, res) => {
 
   res.status(200).json(expense);
 };
-module.exports = { createExpense, updateExpense, deleteExpense,getExpenses };
+
+module.exports = { createExpense, updateExpense, deleteExpense,getExpenses};
